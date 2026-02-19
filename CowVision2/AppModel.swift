@@ -18,4 +18,14 @@ class AppModel {
         case open
     }
     var immersiveSpaceState = ImmersiveSpaceState.closed
+
+    enum ProcessingState {
+        case idle
+        case scanning
+        case searching
+    }
+    var processingState = ProcessingState.idle
+    var detectionResults: [DetectionResult] = []
+    var searchText: String = ""
+    var selectedCowID: String?
 }

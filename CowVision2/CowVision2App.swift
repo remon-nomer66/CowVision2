@@ -17,6 +17,26 @@ struct CowVision2App: App {
             ContentView()
                 .environment(appModel)
         }
+        .defaultSize(width: 300, height: 520)
+        .windowResizability(.contentSize)
+
+        WindowGroup(for: String.self) { $cowID in
+            if let cowID,
+               let cow = CowDatabaseLoader.shared.findById(cowID) {
+                CowDetailView(cow: cow)
+                    .environment(appModel)
+            }
+        }
+        .defaultSize(width: 350, height: 600)
+        .windowResizability(.contentSize)
+
+        WindowGroup(for: HistoryRequest.self) { $request in
+            if let request {
+                HistoryChartWindowView(request: request)
+            }
+        }
+        .defaultSize(width: 400, height: 620)
+        .windowResizability(.contentSize)
 
         ImmersiveSpace(id: appModel.immersiveSpaceID) {
             ImmersiveView()
